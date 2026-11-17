@@ -14,4 +14,4 @@ def poll_pressure():
     #convert the data to kpa or stay in atm??
 
 
-    return -1
+    return 0

@@ -1,4 +1,15 @@
 # -*- coding: utf-8 -*-
-
+import time
+from DFRobot_RaspberryPi_A02YYUW import DFRobot_A02_Distance as Board
 def poll_ultrasonic():
-    return -1
+   board = Board()
+   dis_min = 0
+   dis_max = 7500
+   board.set_dis_range(dis_min, dis_max)
+   time.sleep(.2)
+   board.getDistance()
+   time.sleep(0.15)
+   distance = board.getDistance()
+   if board.last_operate_status == board.STA_OK:
+        return distance
+   return -1
