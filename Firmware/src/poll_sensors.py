@@ -45,4 +45,4 @@ def poll_sensors():
 
     #Cut power to sensors
     GPIO.output(SENSOR_PWR_CTL_PIN, GPIO.LOW)
-    return average_depth, depth_error, site_photo, timestamp
+    return average_depth, depth_error, timestamp
