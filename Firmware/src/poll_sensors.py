@@ -37,11 +37,11 @@ def poll_sensors():
         
         rep_count += 1
 
-    #Poll usb connection to camera
-    site_photo = poll_camera()
-
     #Save measurement timestamp (ex. 01/15/2027 at 06:30:04pm CST)
     timestamp = strftime("%m/%d/%Y at %I:%M%p %Z")
+    
+    #Poll usb connection to camera
+    poll_camera(timestamp)
 
     #Cut power to sensors
     GPIO.output(SENSOR_PWR_CTL_PIN, GPIO.LOW)
