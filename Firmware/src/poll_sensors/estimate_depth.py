@@ -8,7 +8,7 @@
 """
 
 #Local modules
-from const import ATM_PRESSURE, WATER_DENSISTY, GRAVITY_ACCEL, SENSOR_HEIGHT, METERS_TO_INCHES
+from const import WATER_DENSISTY, GRAVITY_ACCEL, SENSOR_HEIGHT, METERS_TO_INCHES
 
 def estimate_depth(pressure, ultrasonic):
     #Calculate depth estimate from pressure reading
