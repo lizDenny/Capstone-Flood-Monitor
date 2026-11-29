@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 #Standard library
-import sys, os, time
+import sys, time
 #Add source directory to sys.path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "/home/capstone-flood-monitor/external_lib"))
+sys.path.insert(0, "/home/capstone-flood-monitor/external_lib")
 
 from DFRobot_RaspberryPi_A02YYUW import DFRobot_A02_Distance as Board
 def poll_ultrasonic():
