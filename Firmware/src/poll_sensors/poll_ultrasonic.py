@@ -14,4 +14,4 @@ def poll_ultrasonic():
    board.getDistance()
    time.sleep(0.15)
    distance = board.getDistance()
-   return distance
+   return distance*0.001
