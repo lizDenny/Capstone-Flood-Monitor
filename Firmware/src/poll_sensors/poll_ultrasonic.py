@@ -14,6 +14,4 @@ def poll_ultrasonic():
    board.getDistance()
    time.sleep(0.15)
    distance = board.getDistance()
-   if board.last_operate_status == board.STA_OK:
-        return distance
-   return -1
+   return distance
