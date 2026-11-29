@@ -17,9 +17,11 @@ FLOOD_INTERVAL = 5 #minutes, time interval between samples in flood mode
 FLOOD_EXECUTION_TIME = 45 #seconds, estimated period the pi runs for to execute full program in flood mode, measured from boot to shutdown
 NORMAL_INTERVAL = 15 #minutes, time interval between samples in normal operation
 NORMAL_EXECUTION_TIME = 30 #seconds, estimated period the pi runs for to execute full program in normal operation, measured from boot to shutdown
-SENSOR_HEIGHT = 5.18 #m, parallel distance between ultrasonic sensor and ground for this deployment
+SENSOR_HEIGHT = 0.962 #m, parallel distance between ultrasonic sensor and ground for this deployment
 MINIMUM_ACCEPTABLE_DEPTH = -0.005 #inches, lowest measurement of water depth deemed within measurement tolerances
 MAX_REPS = 10 #unitless, max number of repetitions allowed for while loops to prevent excessive execution time
+ARCHIVE_FILE = "/home/capstone-flood-monitor/archive.bin" #string containing filename being used for archive memmap
+PHOTOS_LOCATION = "/home/capstone-flood-monitor/site_photos/" #string containing path to image archive
 
 #Declare IO pin names as constants
 SENSOR_PWR_CTL_PIN = -1 #board number, GPIO pin used to control the power switch of the sensors

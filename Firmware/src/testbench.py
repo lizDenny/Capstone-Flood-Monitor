@@ -9,8 +9,10 @@
 
 #Local Modules
 from poll_sensors.poll_ultrasonic import poll_ultrasonic
+from poll_sensors.estimate_depth import estimate_depth
 from poll_sensors.poll_camera import poll_camera
 
 ultrasonic = poll_ultrasonic()
-print(ultrasonic)
+depth, error = estimate_depth(0, ultrasonic)
+print(depth+error)
 poll_camera("test")
