@@ -15,7 +15,6 @@ from poll_sensors.poll_ultrasonic import poll_ultrasonic
 from poll_sensors.estimate_depth import estimate_depth
 from poll_sensors.poll_camera import poll_camera
 from set_flags import set_flags
-from archive_data import archive_data
 
 ultrasonic = poll_ultrasonic()
 print(ultrasonic)
