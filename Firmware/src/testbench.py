@@ -39,5 +39,5 @@ timestamp = strftime("%m/%d/%Y at %I:%M%p %Z")
 print(timestamp)
 
 #Append test to archive csv
-archive_data(depth, error, timestamp, flood_flag)
+archive_data(timestamp, depth, error, flood_flag)
 subprocess.run(['cat', ARCHIVE_FILE])

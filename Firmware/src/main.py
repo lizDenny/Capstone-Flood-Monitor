@@ -24,7 +24,7 @@ rtc_sync()
 
 #Append depth estimate, depth error, site photo, flood flag, and road 
 #obstruction flag to timestamped archive in storage via "archive_data.py"
-#archive_data(average_depth, depth_error, timestamp, flood_flag)
+archive_data(timestamp, average_depth, depth_error, flood_flag)
 
 #Sync archive to cloud via "cloud_sync.py"
 #cloud_sync()
