@@ -20,7 +20,7 @@ NORMAL_EXECUTION_TIME = 30 #seconds, estimated period the pi runs for to execute
 SENSOR_HEIGHT = 0.962 #m, parallel distance between ultrasonic sensor and ground for this deployment
 MINIMUM_ACCEPTABLE_DEPTH = -0.005 #inches, lowest measurement of water depth deemed within measurement tolerances
 MAX_REPS = 10 #unitless, max number of repetitions allowed for while loops to prevent excessive execution time
-ARCHIVE_FILE = "/home/capstone-flood-monitor/archive.bin" #string containing filename being used for archive memmap
+ARCHIVE_FILE = "/home/capstone-flood-monitor/archive.csv" #string containing filename being used for archive memmap
 PHOTOS_LOCATION = "/home/capstone-flood-monitor/site_photos/" #string containing path to image archive
 
 #Declare IO pin names as constants
