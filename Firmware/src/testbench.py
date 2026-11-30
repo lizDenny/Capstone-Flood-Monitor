@@ -29,3 +29,4 @@ print("flood flag: %d" %flood_flag)
 
 #Save measurement timestamp (ex. 01/15/2027 at 06:30:04pm CST)
 timestamp = strftime("%m/%d/%Y at %I:%M%p %Z")
+print(timestamp)
