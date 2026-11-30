@@ -12,6 +12,6 @@ import csv
 from const import ARCHIVE_FILE
 
 def archive_data(avg_depth, depth_error, timestamp, flood_flag):
-    with open(ARCHIVE_FILE, 'w', newline='') as archive:
+    with open(ARCHIVE_FILE, 'a', newline='') as archive:
         writer = csv.writer(archive)
         writer.writerow([avg_depth, depth_error, timestamp, flood_flag])
