@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-import time
+#Standard library
+import sys, time
+#Add source directory to sys.path
+sys.path.insert(0, "/home/capstone-flood-monitor/external_lib/DFRobot_ultrasonic")
+
 from DFRobot_RaspberryPi_A02YYUW import DFRobot_A02_Distance as Board
 def poll_ultrasonic():
    board = Board()
@@ -10,6 +14,4 @@ def poll_ultrasonic():
    board.getDistance()
    time.sleep(0.15)
    distance = board.getDistance()
-   if board.last_operate_status == board.STA_OK:
-        return distance
-   return -1
+   return distance*0.001
