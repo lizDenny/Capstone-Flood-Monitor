@@ -20,6 +20,7 @@ from set_flags import set_flags
 from archive_data import archive_data
 from const import ARCHIVE_FILE
 from cloud_sync import cloud_sync
+from negotiate_wakeup import negotiate_wakeup
 
 #Sync system time
 sync_rtc()
@@ -36,7 +37,7 @@ print(depth+error)
 poll_camera("test")
 
 #Evaluate Flood flag
-flood_flag, wakeup_interval = set_flags(depth)
+flood_flag = set_flags(depth)
 print("flood flag: %d" %flood_flag)
 
 #Save measurement timestamp (ex. 01/15/2027 at 06:30:04pm CST)
@@ -49,3 +50,9 @@ subprocess.run(['cat', ARCHIVE_FILE])
 
 #Upload Test
 cloud_sync()
+
+#Negotiate next wakeup with witty pi via "negotiate_wakeup.py"
+negotiate_wakeup(flood_flag)
+
+#Shutdown the pi
+subprocess.run(["sudo", "shutdown", "now"])

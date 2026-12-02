@@ -20,7 +20,7 @@ rtc_sync()
 [average_depth, depth_error, site_photo, timestamp] = poll_sensors()
 
 #Set alert flags via "set_flags.py"
-[flood_flag, wakeup_interval] = set_flags(average_depth)
+flood_flag = set_flags(average_depth)
 
 #Append depth estimate, depth error, site photo, flood flag, and road 
 #obstruction flag to timestamped archive in storage via "archive_data.py"
@@ -30,7 +30,7 @@ archive_data(timestamp, average_depth, depth_error, flood_flag)
 cloud_sync()
 
 #Negotiate next wakeup with witty pi via "negotiate_wakeup.py"
-negotiate_wakeup(wakeup_interval)
+negotiate_wakeup(flood_flag)
 
 #Shutdown pi
 shutdown()
