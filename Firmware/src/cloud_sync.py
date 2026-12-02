@@ -152,6 +152,9 @@ def cloud_sync():
     for row in archive_data:
         if not row or all(value.strip()== "" for value in row): # look into how the csv data ends
             break
+        elif row[0] == "Timestamp":
+            continue
+
         upload_row_to_sheet(row, SPREADSHEET_ID, sheet_token)
 
         jpeg_path = os.path.join(PHOTOS_LOCATION, row[0] + '.jpg')

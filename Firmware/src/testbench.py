@@ -12,29 +12,30 @@ from time import strftime
 import subprocess
 
 #Local Modules
-#from sync_rtc import sync_rtc
-from poll_sensors.poll_ultrasonic import poll_ultrasonic
+from sync_rtc import sync_rtc
+#from poll_sensors.poll_ultrasonic import poll_ultrasonic
 from poll_sensors.estimate_depth import estimate_depth
 from poll_sensors.poll_camera import poll_camera
 from set_flags import set_flags
 from archive_data import archive_data
 from const import ARCHIVE_FILE
 from cloud_sync import cloud_sync
-#from negotiate_wakeup import negotiate_wakeup
+from negotiate_wakeup import negotiate_wakeup
+from shutdown import shutdown
 
 #Sync system time
-#sync_rtc()
+sync_rtc()
 
 #Collect the ultrasonic sensor data
-ultrasonic = poll_ultrasonic()
-print(ultrasonic)
+#ultrasonic = poll_ultrasonic()
+#print(ultrasonic)
 
 #Evaluate estimated depth
-depth, error = estimate_depth(0, ultrasonic)
+depth, error = estimate_depth(0, 0)
 print(depth+error)
 
 #Save measurement timestamp (ex. 01/15/2027 at 06:30:04pm CST)
-timestamp = strftime("%m/%d/%Y at %I:%M%p %Z")
+timestamp = strftime("%m-%d-%Y at %I:%M%p %Z")
 print(timestamp)
 
 #Take site photo
@@ -52,7 +53,7 @@ subprocess.run(['cat', ARCHIVE_FILE])
 cloud_sync()
 
 #Negotiate next wakeup with witty pi via "negotiate_wakeup.py"
-#negotiate_wakeup(flood_flag)
+negotiate_wakeup(flood_flag)
 
 #Shutdown the pi
-subprocess.run(["sudo", "reboot", "now"])
+shutdown()
