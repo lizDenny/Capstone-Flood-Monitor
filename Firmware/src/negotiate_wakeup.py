@@ -13,7 +13,7 @@ def negotiate_wakeup(flood_flag):
         
     #Calculate next wakeup time and convert to input sting
     next_wakeup = time.localtime(time.time() + delay)
-    input_time = f"0{next_wakeup[2]} {next_wakeup[3]}:{next_wakeup[4]}:{next_wakeup[5]}"
+    input_time = f"{next_wakeup[2]:0>2} {next_wakeup[3]:0>2}:{next_wakeup[4]:0>2}:{next_wakeup[5]:0>2}"
             
     #Schedule the next wakeup at calculated time
     subprocess.run(
