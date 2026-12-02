@@ -27,7 +27,7 @@ rtc_sync()
 archive_data(timestamp, average_depth, depth_error, flood_flag)
 
 #Sync archive to cloud via "cloud_sync.py"
-#cloud_sync()
+cloud_sync()
 
 #Negotiate next wakeup with witty pi via "negotiate_wakeup.py"
 negotiate_wakeup(wakeup_interval)

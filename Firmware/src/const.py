@@ -20,18 +20,24 @@ NORMAL_EXECUTION_TIME = 30 #seconds, estimated period the pi runs for to execute
 SENSOR_HEIGHT = 0.962 #m, parallel distance between ultrasonic sensor and ground for this deployment
 MINIMUM_ACCEPTABLE_DEPTH = -0.005 #inches, lowest measurement of water depth deemed within measurement tolerances
 MAX_REPS = 10 #unitless, max number of repetitions allowed for while loops to prevent excessive execution time
-ARCHIVE_FILE = "/home/capstone-flood-monitor/archive.csv" #string containing filename being used for archive memmap
-PHOTOS_LOCATION = "/home/capstone-flood-monitor/site_photos/" #string containing path to image archive
+
+#Declare archive locations
+ARCHIVE_FILE = "/home/capstone-team-207/archive.csv" #string containing filename being used for archive memmap
+PHOTOS_LOCATION = "/home/capstone-team-207/site_photos/" #string containing path to image archive
+
+#Declare third party library locations
+ULTRASONIC_LIB = "/home/capstone-team-207/external_lib/DFRobot_ultrasonic" #string containing path to ultrasonic sensor library
+WITTY_PI_LIB = "/home/capstone-team-207/external_lib/WittyPi" #string containing path to witty pi library
 
 #Declare IO pin names as constants
 SENSOR_PWR_CTL_PIN = -1 #board number, GPIO pin used to control the power switch of the sensors
 
 #Delcare Cloud Constants
-SERVICE_ACCOUNT_FILE = '/home/capstone-flood-monitor/credentials3.json' # <-- Path to your JSON key
+SERVICE_ACCOUNT_FILE = '/home/capstone-team-207/keys/credentials3.json' # <-- Path to your JSON key
 SPREADSHEET_ID = '1xIQMJDB5Oc9uZZc466JPSvS6HFrjw2Dbr2Vvddk2TGQ' # <-- Google Sheet ID
 DRIVE_FOLDER_ID = '1pT8wSlylGHNjimuSz3z6HR-uJbF6Ihhm' # <-- Google Drive Folder ID
-OAUTH_FILE = '/home/capstone-flood-monitor/credentials.json'
-TOKEN_FILE = '/home/capstone-flood-monitor/token.json'
+OAUTH_FILE = '/home/capstone-team-207/keys/credentials.json'
+TOKEN_FILE = '/home/capstone-team-207/token.json'
 DRIVE_SCOPES = ['https://www.googleapis.com/auth/drive.file']
 SCOPES = [
     'https://www.googleapis.com/auth/spreadsheets',
