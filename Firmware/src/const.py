@@ -25,3 +25,15 @@ PHOTOS_LOCATION = "/home/capstone-flood-monitor/site_photos/" #string containing
 
 #Declare IO pin names as constants
 SENSOR_PWR_CTL_PIN = -1 #board number, GPIO pin used to control the power switch of the sensors
+
+#Delcare Cloud Constants
+SERVICE_ACCOUNT_FILE = '/home/capstone-flood-monitor/credentials3.json' # <-- Path to your JSON key
+SPREADSHEET_ID = '1xIQMJDB5Oc9uZZc466JPSvS6HFrjw2Dbr2Vvddk2TGQ' # <-- Google Sheet ID
+DRIVE_FOLDER_ID = '1pT8wSlylGHNjimuSz3z6HR-uJbF6Ihhm' # <-- Google Drive Folder ID
+OAUTH_FILE = '/home/capstone-flood-monitor/credentials.json'
+TOKEN_FILE = '/home/capstone-flood-monitor/token.json'
+DRIVE_SCOPES = ['https://www.googleapis.com/auth/drive.file']
+SCOPES = [
+    'https://www.googleapis.com/auth/spreadsheets',
+    'https://www.googleapis.com/auth/drive.file'
+]

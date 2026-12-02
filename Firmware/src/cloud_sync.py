@@ -23,20 +23,43 @@ import requests
 import csv
 from google.oauth2 import service_account
 from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from const import TOKEN_FILE
+from const import DRIVE_SCOPES
+from const import OAUTH_FILE
+from const import SCOPES
+from const import ARCHIVE_FILE
+from const import SERVICE_ACCOUNT_FILE
+from const import SPREADSHEET_ID
+from const import PHOTOS_LOCATION
+from const import DRIVE_FOLDER_ID
 
 
+def get_drive_token():
 
-SERVICE_ACCOUNT_FILE = '/home/pi/starlit-complex-516221-t3-84e74242b29b.json' # <-- Path to your JSON key
-SPREADSHEET_ID = '1xIQMJDB5Oc9uZZc466JPSvS6HFrjw2Dbr2Vvddk2TGQ' # <-- Google Sheet ID
-DRIVE_FOLDER_ID = '1pT8wSlylGHNjimuSz3z6HR-uJbF6Ihhm' # <-- Google Drive Folder ID
-PHOTO_FOLDER = '/home/capstone-flood-monitor/site_photos' # <-- Folder where timestamped JPEGs are saved
-ARCHIVE_FILE = '/home/capstone-flood-monitor/archive.csv' # <--Make sure that 
+    creds = None
 
-SCOPES = [
-    'https://www.googleapis.com/auth/spreadsheets',
-    'https://www.googleapis.com/auth/drive.file'
-]
+    if os.path.exists(TOKEN_FILE):
+        creds = Credentials.from_authorized_user_file(
+            TOKEN_FILE, DRIVE_SCOPES
+        )
 
+    if not creds or not creds.valid:
+
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(
+                OAUTH_FILE, DRIVE_SCOPES
+            )
+            creds = flow.run_local_server(port=0)
+
+        with open(TOKEN_FILE, 'w') as token:
+            token.write(creds.to_json())
+
+    return creds.token
 
 # the access token to the drive should already be on the pi
 def get_access_token(sa_file):
@@ -110,7 +133,7 @@ def upload_jpeg_to_drive(jpeg_path, folder_id, token):
 
         response = requests.post(url, headers=headers, files=files, timeout=15)  # need to look into this more its how long the program waits
 
-    if response.status_code == [200,201]:
+    if response.status_code == 200:
         file_id = response.json().get("id")
         print(f"JPEG uploaded successfully as '{existing_filename}' (ID: {file_id})")
     else:
@@ -119,7 +142,8 @@ def upload_jpeg_to_drive(jpeg_path, folder_id, token):
 
 def cloud_sync():
 
-    token = get_access_token(SERVICE_ACCOUNT_FILE)
+    sheet_token = get_access_token(SERVICE_ACCOUNT_FILE)
+    drive_token = get_drive_token()
 
     # Read the archive CSV
     archive_data = read_archive()
@@ -128,10 +152,12 @@ def cloud_sync():
     for row in archive_data:
         if not row or all(value.strip()== "" for value in row): # look into how the csv data ends
             break
-        upload_row_to_sheet(row,SPREADSHEET_ID,token)
-        jpeg_path = os.path.join(PHOTO_FOLDER, row[0]+'.jpg')
-        upload_jpeg_to_drive(jpeg_path, DRIVE_FOLDER_ID, token)
-        print("Cloud uplaod Sucess")
+        upload_row_to_sheet(row, SPREADSHEET_ID, sheet_token)
+
+        jpeg_path = os.path.join(PHOTOS_LOCATION, row[0] + '.jpg')
+
+        upload_jpeg_to_drive(jpeg_path, DRIVE_FOLDER_ID, drive_token)
+        print("Cloud upload Sucess")
     return
 
 

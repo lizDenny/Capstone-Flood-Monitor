@@ -18,6 +18,7 @@ from poll_sensors.poll_camera import poll_camera
 from set_flags import set_flags
 from archive_data import archive_data
 from const import ARCHIVE_FILE
+from cloud_sync import cloud_sync
 
 #Collect the ultrasonic sensor data
 ultrasonic = poll_ultrasonic()
@@ -41,3 +42,6 @@ print(timestamp)
 #Append test to archive csv
 archive_data(timestamp, depth, error, flood_flag)
 subprocess.run(['cat', ARCHIVE_FILE])
+
+#Upload Test
+cloud_sync()
